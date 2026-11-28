@@ -43,3 +43,6 @@ function confetti(){
   p.forEach(q=>{q.vy+=.35;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;if(q.y<h+40)a++;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;
    if(q.h){x.font=q.s*3+'px serif';x.fillText('♥',0,0)}else x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});
   if(a&&++t<420)requestAnimationFrame(f);else c.remove()})()}
+
+/* ---- работа без интернета ---- */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
